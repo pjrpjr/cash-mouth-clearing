@@ -1,0 +1,17 @@
+# Cash-Mouth Outcome-Insured Clearinghouse
+> Zero-float exact-fraction outcome escrow, discrete Myerson (1981) 3-tier pricing, and 7 live hosted Streamable HTTP MCP endpoints.
+
+- Interactive Calculator Portal: https://pjrpjr.github.io/cash-mouth-clearing/
+- Creem Storefront: https://www.creem.io/stores/prescan-engineering-tooling
+- Base USDC x402 Wallet: https://bazaar.fastmesh.dev/wallet
+- IronHand Apex: https://ironhand-apex.onrender.com
+- 20% Lifetime Affiliate Program: https://affiliates.creem.io/join/causal-bazaar
+
+## Hosted Streamable HTTP MCP Endpoints
+- https://bazaar.fastmesh.dev/x402/cards/cash_mouth_myerson_menu_escrow/mcp
+- https://bazaar.fastmesh.dev/x402/cards/cash_mouth_locked_bounty_radar/mcp
+- https://bazaar.fastmesh.dev/x402/cards/cash_mouth_pain_poach_converter/mcp
+- https://bazaar.fastmesh.dev/x402/cards/vcg_outcome_escrow_clearing_live/mcp
+- https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp
+- https://bazaar.fastmesh.dev/x402/cards/bazaar_people_verified_outreach_v2/mcp
+- https://ironhand-apex.onrender.com/mcp

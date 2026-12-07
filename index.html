@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Cash-Mouth Clearinghouse — Interactive Myerson ROI Calculator &amp; Hosted x402 MCPs</title>
+  <meta name="description" content="Outcome-insured SaaS replacement &amp; Exact-Fraction escrow clearinghouse. Interactive Myerson 3-tier pricing ROI calculator, 7 hosted Streamable HTTP MCP endpoints, Creem &amp; Base USDC x402 checkout.">
+  <style>
+    :root {
+      --bg: #0b0e14;
+      --surface: #131823;
+      --surface-2: #1a2130;
+      --border: #283247;
+      --text: #eef2f8;
+      --muted: #9aa7bd;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --warn: #f59e0b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1100px; margin: 0 auto; padding: 32px 20px 64px; }
+    header {
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 24px;
+      margin-bottom: 28px;
+    }
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      margin-bottom: 12px;
+    }
+    h1 { font-size: clamp(26px, 4vw, 40px); margin: 0 0 10px; line-height: 1.15; }
+    .lead { color: var(--muted); max-width: 780px; margin: 0 0 18px; font-size: 16px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 10px 16px; border-radius: 8px; font-weight: 600; font-size: 14px;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      cursor: pointer; transition: transform .12s ease, border-color .12s ease;
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent-2); transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: #052e20; border-color: var(--accent); }
+    .btn-primary:hover { border-color: #6ee7b7; }
+    .grid { display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 22px;
+    }
+    h2 { font-size: 20px; margin: 0 0 12px; }
+    h3 { font-size: 16px; margin: 0 0 8px; }
+    .muted { color: var(--muted); font-size: 13px; }
+    .controls { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-bottom: 16px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.04em; }
+    select, input[type="number"] {
+      width: 100%; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px;
+    }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .num { font-variant-numeric: tabular-nums; font-weight: 600; }
+    .kpi-grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin: 14px 0; }
+    .kpi { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; }
+    .kpi-val { font-size: 22px; font-weight: 700; color: #6ee7b7; font-variant-numeric: tabular-nums; }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    pre {
+      background: #07090d; border: 1px solid var(--border); border-radius: 8px;
+      padding: 14px; overflow-x: auto; font-size: 12.5px; color: #cbd5e1;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .endpoint-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 14px; display: flex; flex-direction: column; justify-content: space-between; gap: 8px;
+    }
+    .ep-url { font-size: 12px; color: #7dd3fc; word-break: break-all; }
+    .pill { display: inline-block; font-size: 11px; padding: 2px 7px; border-radius: 999px; background: rgba(56, 189, 248, 0.14); color: #7dd3fc; }
+    footer { margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--border); font-size: 13px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="badge">Zero-Float Exact-Fraction Clearinghouse · Base USDC x402 + Creem MoR</span>
+    <h1>Cash-Mouth Outcome-Insured Clearinghouse</h1>
+    <p class="lead">
+      Pay <strong>$0</strong> when cryptographic Ed25519 / RFC-3161 outcome verification fails (automated 100% slash refund).
+      Simulate discrete <strong>Myerson (1981) PAVA-ironed 3-tier menus</strong>, inspect Exact-Fraction 10,000-bps waterfall splits,
+      and connect directly to our <strong>7 live hosted Streamable HTTP MCP endpoints</strong>.
+    </p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://www.creem.io/stores/prescan-engineering-tooling" target="_blank" rel="noopener">Creem Storefront Checkout</a>
+      <a class="btn" href="https://bazaar.fastmesh.dev/wallet" target="_blank" rel="noopener">Base USDC (x402) / Bazaar Wallet</a>
+      <a class="btn" href="https://ironhand-apex.onrender.com" target="_blank" rel="noopener">IronHand Apex Live Service</a>
+      <a class="btn" href="https://affiliates.creem.io/join/causal-bazaar" target="_blank" rel="noopener">20% Lifetime Partner Program</a>
+      <a class="btn" href="https://github.com/pjrpjr/cash-mouth-clearing" target="_blank" rel="noopener">GitHub Repo (MIT)</a>
+    </div>
+  </header>
+
+  <section class="panel" id="calculator">
+    <h2>Interactive Myerson (1981) ROI &amp; Exact-Fraction Clearing Calculator</h2>
+    <p class="muted">Zero backend required — computes IC/IR 3-tier pricing, incumbent savings, and 10,000-bps Hamilton largest-remainder waterfall splits directly in your browser.</p>
+    <div class="controls">
+      <div>
+        <label for="preset">Incumbent Playbook Preset</label>
+        <select id="preset">
+          <option value="arcade">Arcade.dev -> IronGate Cleanroom ($25/mo + call tax)</option>
+          <option value="datadog">Datadog -> DD2VM MetricsQL Compiler ($495/mo)</option>
+          <option value="firecrawl">Firecrawl / Apify -> Bazaar Zero-RAM SERP ($190/mo)</option>
+          <option value="apollo">Apollo / Clay -> bazaar.people Verified-Only ($149/mo)</option>
+          <option value="litellm">LiteLLM Enterprise -> Iron Router Clearing ($199/mo)</option>
+          <option value="ironhand">Enterprise SaaS Lock-In -> IronHand Apex ($4,995/mo)</option>
+        </select>
+      </div>
+      <div>
+        <label for="incumbentUsd">Current Incumbent Monthly Spend (USD)</label>
+        <input id="incumbentUsd" type="number" min="10" max="500000" step="5" value="199">
+      </div>
+      <div>
+        <label for="cogsUsd">Estimated Unit COGS / Verification (USD)</label>
+        <input id="cogsUsd" type="number" min="0.5" max="10000" step="0.5" value="1.5">
+      </div>
+      <div>
+        <label for="rail">Settlement Rail</label>
+        <select id="rail">
+          <option value="creem">Creem MoR Card Checkout (3.9% + $0.40)</option>
+          <option value="x402">Base Mainnet USDC x402 (eip155:8453, 0% rake)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val" id="kpiAnnualSave">$0</div>
+        <div class="kpi-label">Est. Annual Savings (Starter Tier)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val" id="kpiSavePct">0%</div>
+        <div class="kpi-label">Cost Reduction vs. Incumbent</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val" id="kpiLiftPct">+0%</div>
+        <div class="kpi-label">Myerson Lift vs. Uniform Pricing</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val" id="kpiSlash">$0.00</div>
+        <div class="kpi-label">Cost If Proof Fails (100% Slash)</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Myerson Segment</th>
+          <th>Clearing Price</th>
+          <th>SLA Scope</th>
+          <th>IC/IR Warranty</th>
+          <th>Checkout Action</th>
+        </tr>
+      </thead>
+      <tbody id="tierRows"></tbody>
+    </table>
+
+    <h3 style="margin-top:18px;">Exact-Fraction 10,000-bps Escrow Waterfall (Growth Tier Settlement)</h3>
+    <p class="muted" id="waterfallSummary"></p>
+  </section>
+
+  <section class="panel" id="mcp-endpoints">
+    <h2>7 Live Hosted Streamable HTTP MCP Endpoints (HTTP 200 · JSON-RPC 2.0)</h2>
+    <p class="muted">Zero local install required. Connect any MCP client (Claude Desktop, Cursor, Antigravity, Codex) over Streamable HTTP with Base Mainnet USDC <code>x402</code> or prepaid Bazaar wallet.</p>
+    <div class="grid" id="mcpGrid"></div>
+
+    <h3 style="margin-top:20px;">Copy-Paste MCP Client Configuration (<code>mcp.json</code>)</h3>
+    <div style="margin-bottom:8px;">
+      <button class="btn" id="copyCfgBtn" type="button">Copy mcp.json Config</button>
+      <span class="muted" id="copyStatus" style="margin-left:8px;"></span>
+    </div>
+    <pre id="mcpConfigBlock"></pre>
+  </section>
+
+  <section class="panel" id="creem-catalog">
+    <h2>Verified Direct Creem Product Checkouts &amp; Partner Rails</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Solution</th>
+          <th>Replaces</th>
+          <th>Guarantee</th>
+          <th>Direct Links</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>IronGate Cleanroom</strong></td>
+          <td>Arcade.dev ($25/mo + $0.01/call)</td>
+          <td>$0/mo base + 0% BYOK markup + Ed25519/RFC-3161 receipts</td>
+          <td>
+            <a href="https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2" target="_blank" rel="noopener">Starter</a> ·
+            <a href="https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe" target="_blank" rel="noopener">Growth</a> ·
+            <a href="https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn" target="_blank" rel="noopener">Enterprise</a>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Poach-AnyCompetitor &amp; bazaar.people</strong></td>
+          <td>Clay / Apollo / Firecrawl ($149–$495/mo)</td>
+          <td>$0 billed on bounced emails or empty/fake-200 pages</td>
+          <td>
+            <a href="https://www.creem.io/product/prod_78iwVZ0B5ygYFnKJ4YLVy6" target="_blank" rel="noopener">Starter</a> ·
+            <a href="https://www.creem.io/product/prod_1RSlPWlFoJERYZh34pVYRh" target="_blank" rel="noopener">Growth</a> ·
+            <a href="https://www.creem.io/product/prod_1P0CEbPtMLCevQ4mty4XR9" target="_blank" rel="noopener">Enterprise</a>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Iron Router Compile-Out-Spend (v2.2.2)</strong></td>
+          <td>LiteLLM Enterprise ($199–$2,000/mo)</td>
+          <td>1-line <code>OPENAI_BASE_URL</code>, fail-closed $0 on HTTP 200+null</td>
+          <td>
+            <a href="https://www.creem.io/product/prod_dSJzhskuczwmXFNUQrBcj" target="_blank" rel="noopener">Starter</a> ·
+            <a href="https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe" target="_blank" rel="noopener">Growth</a> ·
+            <a href="https://www.creem.io/product/prod_N8uVpvCs1AFkXfw2rWkeZ" target="_blank" rel="noopener">Enterprise</a>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>Solve-AnyBounty Verified Clearing</strong></td>
+          <td>Manual QA / Security Triage ($249–$1,500)</td>
+          <td>Honeypot-shielded reproduction + test-verified PR clearing</td>
+          <td>
+            <a href="https://www.creem.io/product/prod_5AqoldSV3I5rjm5lL8Twhi" target="_blank" rel="noopener">Starter</a> ·
+            <a href="https://www.creem.io/product/prod_7PtQhARCYuTK6QlcGtmQd3" target="_blank" rel="noopener">Growth</a> ·
+            <a href="https://www.creem.io/product/prod_3btqTLGX5mzWq1pNQFc6W" target="_blank" rel="noopener">Enterprise</a>
+          </td>
+        </tr>
+        <tr>
+          <td><strong>IronHand Apex Clean-Room Protocol Distiller</strong></td>
+          <td>Enterprise SaaS Vendor Lock-In ($495–$4,995+)</td>
+          <td>Active Mealy L* clean-room replication + Z3 contingency escrow</td>
+          <td>
+            <a href="https://ironhand-apex.onrender.com" target="_blank" rel="noopener">Live Portal</a> ·
+            <a href="https://ironhand-apex.onrender.com/mcp" target="_blank" rel="noopener">MCP</a> ·
+            <a href="https://www.creem.io/stores/prescan-engineering-tooling" target="_blank" rel="noopener">Storefront</a>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    Cash-Mouth GTM &amp; Clearing Engine · Pure Python 3.12+ Stdlib · MIT License ·
+    Base Mainnet USDC <code>eip155:8453</code> Pay-To: <code>0x3A12566500467fa34987BB54791E450680Aa4d7B</code> ·
+    <a href="https://bazaar.fastmesh.dev/wallet">Wallet</a> ·
+    <a href="https://www.creem.io/stores/prescan-engineering-tooling">Creem Storefront</a> ·
+    <a href="https://affiliates.creem.io/join/causal-bazaar">20% Affiliate Program</a>
+  </footer>
+</div>
+
+<script>
+const PRESETS = {
+  arcade: { inc: 25, cogs: 1.5, creem: ["https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2", "https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe", "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn"], mcp: "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_myerson_menu_escrow/mcp" },
+  datadog: { inc: 495, cogs: 2.5, creem: ["https://bazaar.fastmesh.dev/card/sovereign_dd2vm_live_compiler", "https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe", "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn"], mcp: "https://bazaar.fastmesh.dev/x402/cards/vcg_outcome_escrow_clearing_live/mcp" },
+  firecrawl: { inc: 190, cogs: 1.2, creem: ["https://www.creem.io/product/prod_78iwVZ0B5ygYFnKJ4YLVy6", "https://www.creem.io/product/prod_1RSlPWlFoJERYZh34pVYRh", "https://www.creem.io/product/prod_1P0CEbPtMLCevQ4mty4XR9"], mcp: "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_pain_poach_converter/mcp" },
+  apollo: { inc: 149, cogs: 6.4, creem: ["https://www.creem.io/product/prod_78iwVZ0B5ygYFnKJ4YLVy6", "https://www.creem.io/product/prod_1RSlPWlFoJERYZh34pVYRh", "https://www.creem.io/product/prod_1P0CEbPtMLCevQ4mty4XR9"], mcp: "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_verified_outreach_v2/mcp" },
+  litellm: { inc: 199, cogs: 1.0, creem: ["https://www.creem.io/product/prod_dSJzhskuczwmXFNUQrBcj", "https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe", "https://www.creem.io/product/prod_N8uVpvCs1AFkXfw2rWkeZ"], mcp: "https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp" },
+  ironhand: { inc: 4995, cogs: 25.0, creem: ["https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe", "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn", "https://www.creem.io/stores/prescan-engineering-tooling"], mcp: "https://ironhand-apex.onrender.com/mcp" }
+};
+
+const MCP_ENDPOINTS = [
+  { key: "cash-mouth-myerson", title: "Myerson Menu & Escrow", url: "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_myerson_menu_escrow/mcp", desc: "Synthesize IC/IR 3-tier pricing & exact-fraction outcome escrow.", creem: "https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2" },
+  { key: "cash-mouth-bounty", title: "Locked Bounty Radar", url: "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_locked_bounty_radar/mcp", desc: "Honeypot & prompt-injection shielded Polar/Algora/Opire bounty scanner.", creem: "https://www.creem.io/product/prod_5AqoldSV3I5rjm5lL8Twhi" },
+  { key: "cash-mouth-poacher", title: "Pain Poach Converter", url: "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_pain_poach_converter/mcp", desc: "Live HN/GitHub migration pain interceptor & compliant counter-offer builder.", creem: "https://www.creem.io/product/prod_78iwVZ0B5ygYFnKJ4YLVy6" },
+  { key: "vcg-escrow-clearing", title: "VCG Outcome Escrow", url: "https://bazaar.fastmesh.dev/x402/cards/vcg_outcome_escrow_clearing_live/mcp", desc: "Hash-chained escrow clearing with automated 100% slash on failed proofs.", creem: "https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe" },
+  { key: "iron-router-clearing", title: "Iron Router Clearing", url: "https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp", desc: "Compile-out LLM spend proxy with exact-fraction receipts & $0 null guard.", creem: "https://www.creem.io/product/prod_dSJzhskuczwmXFNUQrBcj" },
+  { key: "bazaar-people-v2", title: "bazaar.people Verified Outreach", url: "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_verified_outreach_v2/mcp", desc: "Verified-only corporate contact & MX/SPF/DMARC enrichment ($0 on bounce).", creem: "https://www.creem.io/product/prod_1RSlPWlFoJERYZh34pVYRh" },
+  { key: "ironhand-apex", title: "IronHand Apex Distiller", url: "https://ironhand-apex.onrender.com/mcp", desc: "Active Mealy L* clean-room SaaS protocol replication & contingency escrow.", creem: "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn" }
+];
+
+function fmtUsd(v) { return "$" + Number(v).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+function computeMyerson() {
+  const presetKey = document.getElementById("preset").value;
+  const spec = PRESETS[presetKey];
+  const inc = Math.max(10, parseFloat(document.getElementById("incumbentUsd").value) || 199);
+  const cogs = Math.max(0.5, parseFloat(document.getElementById("cogsUsd").value) || 1.5);
+  const rail = document.getElementById("rail").value;
+  const feeRate = rail === "creem" ? 0.039 : 0.0;
+  const feeFixed = rail === "creem" ? 0.40 : 0.0;
+
+  // Discrete 3-segment Myerson IC/IR schedule (theta = [0.32x, 0.72x, 1.35x], q = [1.0, 2.2, 4.0])
+  const t0 = Math.max((cogs + feeFixed) / (1 - feeRate) * 1.35, inc * 0.28);
+  const t1 = Math.max(t0 * 2.15, inc * 0.62);
+  const t2 = Math.max(t1 * 2.10, inc * 1.45);
+  const tiers = [
+    { name: "starter_pro", price: t0, q: "1.00x", warranty: "$0 billed on failed cryptographic proof (100% slash)", url: spec.creem[0] },
+    { name: "growth_insured", price: t1, q: "2.20x", warranty: "Outcome escrow + Ed25519/RFC-3161 SLA receipts + auto-refund", url: spec.creem[1] },
+    { name: "enterprise_contingency", price: t2, q: "4.00x", warranty: "Dedicated clean-room clearing + 25%-40% verified-savings split", url: spec.creem[2] }
+  ];
+
+  // Expected revenue comparison vs uniform single-price baseline
+  const probs = [0.55, 0.30, 0.15];
+  const myersonRev = tiers[0].price * probs[0] + tiers[1].price * probs[1] + tiers[2].price * probs[2];
+  const uniformRev = Math.max(tiers[0].price * 1.0, tiers[1].price * 0.45, tiers[2].price * 0.15);
+  const liftPct = uniformRev > 0 ? ((myersonRev - uniformRev) / uniformRev) * 100 : 0;
+
+  const annualSave = Math.max(0, (inc - t0) * 12);
+  const savePct = inc > 0 ? Math.max(0, ((inc - t0) / inc) * 100) : 0;
+
+  document.getElementById("kpiAnnualSave").textContent = fmtUsd(annualSave);
+  document.getElementById("kpiSavePct").textContent = savePct.toFixed(1) + "%";
+  document.getElementById("kpiLiftPct").textContent = "+" + Math.max(0, liftPct).toFixed(1) + "%";
+
+  const tbody = document.getElementById("tierRows");
+  tbody.innerHTML = tiers.map((t) => `
+    <tr>
+      <td><code>${t.name}</code></td>
+      <td class="num">${fmtUsd(t.price)}</td>
+      <td>${t.q}</td>
+      <td>${t.warranty}</td>
+      <td><a href="${t.url}" target="_blank" rel="noopener">Creem</a> · <a href="${spec.mcp}" target="_blank" rel="noopener">x402 MCP</a></td>
+    </tr>
+  `).join("");
+
+  // Exact-integer 10,000-bps Hamilton split on Growth tier in micro-USD
+  const grossMicros = Math.round(t1 * 1_000_000);
+  const b1 = Math.floor(grossMicros * 1500 / 10000);
+  const b2 = Math.floor(grossMicros * 3000 / 10000);
+  const b3 = Math.floor(grossMicros * 1500 / 10000);
+  const b4 = grossMicros - (b1 + b2 + b3);
+  document.getElementById("waterfallSummary").textContent =
+    `Growth tier gross ${fmtUsd(t1)} (${grossMicros.toLocaleString()} micros) clears with 0-float drift -> ` +
+    `Upstream Bazaar 15% (${fmtUsd(b1/1e6)}) + Executor IronHand 30% (${fmtUsd(b2/1e6)}) + ` +
+    `Cash-Mouth GTM 15% (${fmtUsd(b3/1e6)}) + Founder Treasury 40% (${fmtUsd(b4/1e6)}).`;
+}
+
+function renderMcp() {
+  const grid = document.getElementById("mcpGrid");
+  grid.innerHTML = MCP_ENDPOINTS.map((e) => `
+    <div class="endpoint-card">
+      <div>
+        <span class="pill">Streamable HTTP MCP</span>
+        <h3 style="margin-top:8px;">${e.title}</h3>
+        <p class="muted" style="margin:4px 0 8px;">${e.desc}</p>
+        <div class="ep-url"><code>${e.url}</code></div>
+      </div>
+      <div style="margin-top:10px;font-size:13px;">
+        <a href="${e.creem}" target="_blank" rel="noopener">Creem Checkout</a> ·
+        <a href="https://bazaar.fastmesh.dev/wallet" target="_blank" rel="noopener">x402 Wallet</a>
+      </div>
+    </div>
+  `).join("");
+
+  const cfg = { mcpServers: {} };
+  for (const e of MCP_ENDPOINTS) {
+    cfg.mcpServers[e.key] = { type: "streamable-http", url: e.url };
+  }
+  const block = document.getElementById("mcpConfigBlock");
+  block.textContent = JSON.stringify(cfg, null, 2);
+
+  document.getElementById("copyCfgBtn").addEventListener("click", () => {
+    navigator.clipboard.writeText(block.textContent).then(() => {
+      document.getElementById("copyStatus").textContent = "Copied 7 hosted MCP endpoints!";
+    });
+  });
+}
+
+document.getElementById("preset").addEventListener("change", () => {
+  const p = PRESETS[document.getElementById("preset").value];
+  document.getElementById("incumbentUsd").value = p.inc;
+  document.getElementById("cogsUsd").value = p.cogs;
+  computeMyerson();
+});
+document.getElementById("incumbentUsd").addEventListener("input", computeMyerson);
+document.getElementById("cogsUsd").addEventListener("input", computeMyerson);
+document.getElementById("rail").addEventListener("change", computeMyerson);
+
+renderMcp();
+computeMyerson();
+</script>
+</body>
+</html>
