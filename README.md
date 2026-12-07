@@ -19,6 +19,7 @@ Outcome-insured SaaS replacement, discrete **Myerson (1981) PAVA-ironed 3-tier p
 ## Settlement & Partner Rails
 - **Creem Public Storefront**: https://www.creem.io/stores/prescan-engineering-tooling
 - **Base Mainnet USDC (`eip155:8453`) & Prepaid Wallet**: https://bazaar.fastmesh.dev/wallet
+- **Live Public Clearinghouse API & MCP**: https://clear.fastmesh.dev (`https://clear.fastmesh.dev/mcp`)
 - **IronHand Apex Live Service**: https://ironhand-apex.onrender.com
 - **20% Lifetime Partner / Affiliate Program**: https://affiliates.creem.io/join/causal-bazaar
 
