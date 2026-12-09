@@ -108,8 +108,8 @@
       and connect directly to our <strong>7 live hosted Streamable HTTP MCP endpoints</strong>.
     </p>
     <div class="cta-row">
-      <a class="btn btn-primary" href="https://www.creem.io/stores/prescan-engineering-tooling" target="_blank" rel="noopener">Creem Storefront Checkout</a>
-      <a class="btn" href="https://bazaar.fastmesh.dev/wallet" target="_blank" rel="noopener">Base USDC (x402) / Bazaar Wallet</a>
+      <a class="btn btn-primary" href="https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2" target="_blank" rel="noopener">Instant Creem Checkout ($19 Starter)</a>
+      <a class="btn" href="https://clear.fastmesh.dev/" target="_blank" rel="noopener">Live Clearinghouse (26 SKUs &amp; x402)</a>
       <a class="btn" href="https://clear.fastmesh.dev" target="_blank" rel="noopener">Live Clearinghouse API (clear.fastmesh.dev)</a>
       <a class="btn" href="https://ironhand-apex.onrender.com" target="_blank" rel="noopener">IronHand Apex Live Service</a>
       <a class="btn" href="https://affiliates.creem.io/join/causal-bazaar" target="_blank" rel="noopener">20% Lifetime Partner Program</a>
@@ -257,7 +257,7 @@
           <td>
             <a href="https://ironhand-apex.onrender.com" target="_blank" rel="noopener">Live Portal</a> ·
             <a href="https://ironhand-apex.onrender.com/mcp" target="_blank" rel="noopener">MCP</a> ·
-            <a href="https://www.creem.io/stores/prescan-engineering-tooling" target="_blank" rel="noopener">Storefront</a>
+            <a href="https://www.creem.io/product/prod_6GeLifQhv6G5Yy1UVDE9y3" target="_blank" rel="noopener">Starter ($495)</a> · <a href="https://www.creem.io/product/prod_cDwJIRDPo6Hz6WLSTCfWU" target="_blank" rel="noopener">Sovereign ($4,995)</a>
           </td>
         </tr>
       </tbody>
@@ -267,8 +267,8 @@
   <footer>
     Cash-Mouth GTM &amp; Clearing Engine · Pure Python 3.12+ Stdlib · MIT License ·
     Base Mainnet USDC <code>eip155:8453</code> Pay-To: <code>0x3A12566500467fa34987BB54791E450680Aa4d7B</code> ·
-    <a href="https://bazaar.fastmesh.dev/wallet">Wallet</a> ·
-    <a href="https://www.creem.io/stores/prescan-engineering-tooling">Creem Storefront</a> ·
+    <a href="https://clear.fastmesh.dev/">Live Clearinghouse</a> ·
+    <a href="https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2">Direct Creem Checkout</a> ·
     <a href="https://affiliates.creem.io/join/causal-bazaar">20% Affiliate Program</a>
   </footer>
 </div>
@@ -280,7 +280,7 @@ const PRESETS = {
   firecrawl: { inc: 190, cogs: 1.2, creem: ["https://www.creem.io/product/prod_78iwVZ0B5ygYFnKJ4YLVy6", "https://www.creem.io/product/prod_1RSlPWlFoJERYZh34pVYRh", "https://www.creem.io/product/prod_1P0CEbPtMLCevQ4mty4XR9"], mcp: "https://bazaar.fastmesh.dev/x402/cards/cash_mouth_pain_poach_converter/mcp" },
   apollo: { inc: 149, cogs: 6.4, creem: ["https://www.creem.io/product/prod_78iwVZ0B5ygYFnKJ4YLVy6", "https://www.creem.io/product/prod_1RSlPWlFoJERYZh34pVYRh", "https://www.creem.io/product/prod_1P0CEbPtMLCevQ4mty4XR9"], mcp: "https://bazaar.fastmesh.dev/x402/cards/bazaar_people_verified_outreach_v2/mcp" },
   litellm: { inc: 199, cogs: 1.0, creem: ["https://www.creem.io/product/prod_dSJzhskuczwmXFNUQrBcj", "https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe", "https://www.creem.io/product/prod_N8uVpvCs1AFkXfw2rWkeZ"], mcp: "https://bazaar.fastmesh.dev/x402/cards/iron_router_compile_out_spend_clearing_v1/mcp" },
-  ironhand: { inc: 4995, cogs: 25.0, creem: ["https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe", "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn", "https://www.creem.io/stores/prescan-engineering-tooling"], mcp: "https://ironhand-apex.onrender.com/mcp" }
+  ironhand: { inc: 4995, cogs: 25.0, creem: ["https://www.creem.io/product/prod_4TXd1wGn4p1yOlHy9YEfqe", "https://www.creem.io/product/prod_3eyoWKwE8jQm6LHceGFjKn", "https://www.creem.io/product/prod_cDwJIRDPo6Hz6WLSTCfWU"], mcp: "https://ironhand-apex.onrender.com/mcp" }
 };
 
 const MCP_ENDPOINTS = [
@@ -362,7 +362,7 @@ function renderMcp() {
       </div>
       <div style="margin-top:10px;font-size:13px;">
         <a href="${e.creem}" target="_blank" rel="noopener">Creem Checkout</a> ·
-        <a href="https://bazaar.fastmesh.dev/wallet" target="_blank" rel="noopener">x402 Wallet</a>
+        <a href="https://clear.fastmesh.dev/" target="_blank" rel="noopener">x402 Wallet</a>
       </div>
     </div>
   `).join("");

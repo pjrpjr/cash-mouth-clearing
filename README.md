@@ -17,8 +17,8 @@ Outcome-insured SaaS replacement, discrete **Myerson (1981) PAVA-ironed 3-tier p
 | `https://ironhand-apex.onrender.com/mcp` | IronHand Apex clean-room protocol distiller & contingency escrow | Creem / Base USDC |
 
 ## Settlement & Partner Rails
-- **Creem Public Storefront**: https://www.creem.io/stores/prescan-engineering-tooling
-- **Base Mainnet USDC (`eip155:8453`) & Prepaid Wallet**: https://bazaar.fastmesh.dev/wallet
+- **Creem Public Storefront**: https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2
+- **Base Mainnet USDC (`eip155:8453`) & Prepaid Wallet**: https://clear.fastmesh.dev/
 - **Live Public Clearinghouse API & MCP**: https://clear.fastmesh.dev (`https://clear.fastmesh.dev/mcp`)
 - **IronHand Apex Live Service**: https://ironhand-apex.onrender.com
 - **20% Lifetime Partner / Affiliate Program**: https://affiliates.creem.io/join/causal-bazaar

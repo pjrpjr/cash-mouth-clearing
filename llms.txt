@@ -2,8 +2,8 @@
 > Zero-float exact-fraction outcome escrow, discrete Myerson (1981) 3-tier pricing, and 7 live hosted Streamable HTTP MCP endpoints.
 
 - Interactive Calculator Portal: https://pjrpjr.github.io/cash-mouth-clearing/
-- Creem Storefront: https://www.creem.io/stores/prescan-engineering-tooling
-- Base USDC x402 Wallet: https://bazaar.fastmesh.dev/wallet
+- Creem Storefront: https://www.creem.io/product/prod_5YTmBS1AJVStf0nTYjKaP2
+- Base USDC x402 Wallet: https://clear.fastmesh.dev/
 - Live Clearinghouse API & MCP: https://clear.fastmesh.dev/mcp
 - IronHand Apex: https://ironhand-apex.onrender.com
 - 20% Lifetime Affiliate Program: https://affiliates.creem.io/join/causal-bazaar
