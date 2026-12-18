@@ -1,4 +1,6 @@
 # Cash-Mouth Outcome-Insured Clearinghouse (`cash-mouth-clearing`)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-pjrpjr-cash-mouth-clearing-fc460532/badge.svg)](https://www.tensorblock.co/mcp/servers/github-pjrpjr-cash-mouth-clearing-fc460532)
+
 
 **Live Interactive Myerson ROI Calculator & 7-Endpoint Hosted MCP Portal**: https://pjrpjr.github.io/cash-mouth-clearing/
 
